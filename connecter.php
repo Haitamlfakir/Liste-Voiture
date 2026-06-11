@@ -2,6 +2,8 @@
 session_start();
 require_once "connection.php";
 
+$error = false;
+
 if(isset($_POST['connecter'])) {
     $num_client = $_POST['num_client'];
     $matricule = $_POST['matricule'];
@@ -15,10 +17,40 @@ if(isset($_POST['connecter'])) {
         header("Location:reparation.php");
         exit();
     }
+
+    $error = true;
 }
+
+$pageTitle = 'Connexion client';
+require_once "includes/header.php";
 ?>
-<form method="post">
-    Num Client : <input type="text" name="num_client"><br><br>
-    Matricule : <input type="text" name="matricule"><br><br>
-    <input type="submit" name="connecter" value="Connecter">
-</form>
+
+<div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white text-center">
+                <h2 class="h5 mb-0">Espace client</h2>
+            </div>
+            <div class="card-body">
+                <?php if ($error) : ?>
+                    <div class="alert alert-danger py-2" role="alert">
+                        Identifiants incorrects.
+                    </div>
+                <?php endif; ?>
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="num_client" class="form-label">N° Client</label>
+                        <input type="text" class="form-control" id="num_client" name="num_client" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="matricule" class="form-label">Matricule</label>
+                        <input type="text" class="form-control" id="matricule" name="matricule" required>
+                    </div>
+                    <button type="submit" name="connecter" class="btn btn-primary w-100">Se connecter</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php require_once "includes/footer.php"; ?>
